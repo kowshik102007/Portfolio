@@ -48,6 +48,23 @@ start index.html
 (or double-click the file)
 
 ---
+## ▶️ How to Run the Project
+
+Since this is a static website, no installation or server is required.
+
+### Option 1: Open Directly
+
+Open `index.html` in any web browser (Chrome recommended).
+
+### Option 2: Use Live Server (Recommended for Development)
+
+If using VS Code:
+
+1. Install the Live Server extension
+2. Right-click on `index.html`
+3. Select **Open with Live Server**
+
+---
 
 ## 🧰 Technologies Used
 
