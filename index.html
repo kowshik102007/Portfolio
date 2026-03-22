@@ -1,0 +1,433 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Kowsik Sainath Reddy — Portfolio</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { font-family: Arial, sans-serif; color: #ccc; background: #111; }
+
+    nav {
+      background: #1a1a1a;
+      padding: 1rem 2rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      border-bottom: 1px solid #2a2a2a;
+    }
+    nav .logo { color: #fff; font-size: 1.2rem; font-weight: bold; }
+    nav ul { list-style: none; display: flex; gap: 1.5rem; }
+    nav ul a { color: #aaa; text-decoration: none; font-size: 0.9rem; }
+    nav ul a:hover { color: #e94560; }
+
+    section {
+      min-height: 100vh;
+      max-height: 100vh;
+      overflow: hidden;
+      padding: 0 6%;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    h2 { font-size: 1.5rem; margin-bottom: 0.4rem; color: #fff; }
+    .line { width: 40px; height: 3px; background: #e94560; margin-bottom: 1.5rem; border-radius: 2px; }
+
+    /* HERO */
+    #home {
+      background: #0d0d0d;
+      color: #fff;
+      text-align: center;
+      align-items: center;
+      gap: 0.8rem;
+      position: relative;
+    }
+    #home::before {
+      content: '';
+      position: absolute;
+      width: 500px; height: 500px;
+      background: radial-gradient(circle, rgba(233,69,96,0.08), transparent 65%);
+      top: -150px; right: -150px;
+      border-radius: 50%;
+    }
+    #home::after {
+      content: '';
+      position: absolute;
+      width: 400px; height: 400px;
+      background: radial-gradient(circle, rgba(233,69,96,0.05), transparent 65%);
+      bottom: -100px; left: -100px;
+      border-radius: 50%;
+    }
+    .hero-tag {
+      background: rgba(233,69,96,0.12);
+      border: 1px solid rgba(233,69,96,0.35);
+      color: #e94560;
+      padding: 0.3rem 1rem;
+      border-radius: 20px;
+      font-size: 0.82rem;
+      position: relative; z-index: 1;
+    }
+    #home h1 { font-size: 3rem; line-height: 1.15; color: #fff; position: relative; z-index: 1; }
+    #home h1 span { color: #e94560; }
+    #home .subtitle { color: #888; font-size: 1rem; max-width: 480px; line-height: 1.6; position: relative; z-index: 1; }
+    .hero-btns { display: flex; gap: 1rem; flex-wrap: wrap; justify-content: center; margin-top: 0.5rem; position: relative; z-index: 1; }
+    .btn { padding: 0.65rem 1.6rem; border-radius: 4px; text-decoration: none; font-size: 0.9rem; }
+    .btn-primary { background: #e94560; color: #fff; }
+    .btn-primary:hover { background: #c73652; }
+    .btn-outline { border: 2px solid #e94560; color: #e94560; }
+    .btn-outline:hover { background: #e94560; color: #fff; }
+
+    /* ABOUT */
+    #about { background: #161616; }
+    .about-grid { display: grid; grid-template-columns: 260px 1fr; gap: 3rem; align-items: center; }
+    .about-img-wrap { text-align: center; }
+    .about-img-wrap img { width: 180px; height: 180px; border-radius: 50%; object-fit: cover; border: 4px solid #e94560; margin-bottom: 1rem; }
+    .about-img-wrap h3 { font-size: 1.1rem; color: #fff; margin-bottom: 0.2rem; }
+    .about-img-wrap p  { font-size: 0.85rem; color: #e94560; margin-bottom: 0.8rem; }
+    .badges { display: flex; justify-content: center; gap: 0.5rem; flex-wrap: wrap; }
+    .badge { background: #222; border: 1px solid #333; border-radius: 20px; padding: 0.25rem 0.8rem; font-size: 0.75rem; color: #aaa; }
+    .about-info p { color: #999; line-height: 1.7; margin-bottom: 0.8rem; font-size: 0.92rem; }
+    .about-info a { display: inline-block; background: #e94560; color: #fff; padding: 0.55rem 1.3rem; border-radius: 4px; text-decoration: none; font-size: 0.88rem; margin-top: 0.3rem; }
+    .about-info a:hover { background: #c73652; }
+
+    /* SKILLS */
+    #skills { background: #111; }
+    .skills-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1rem; }
+    .skill-card { border: 1px solid #2a2a2a; border-radius: 8px; padding: 1.5rem 1rem; text-align: center; background: #1a1a1a; transition: border-color 0.3s; }
+    .skill-card:hover { border-color: #e94560; }
+    .skill-card .icon { font-size: 2rem; margin-bottom: 0.6rem; }
+    .skill-card h3 { font-size: 0.95rem; margin-bottom: 0.4rem; color: #fff; }
+    .skill-card p { font-size: 0.78rem; color: #777; line-height: 1.5; }
+
+    /* PROJECTS */
+    #projects { background: #161616; max-height: none; overflow: visible; padding: 60px 6%; }
+    .projects-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.2rem; }
+    .card { background: #1a1a1a; border: 1px solid #2a2a2a; border-radius: 8px; overflow: hidden; display: flex; flex-direction: column; }
+    .card:hover { border-color: #e94560; }
+    .card img { width: 100%; height: 150px; object-fit: cover; }
+    .card-body { padding: 1rem; flex: 1; display: flex; flex-direction: column; }
+    .card-date { font-size: 0.72rem; color: #666; margin-bottom: 0.3rem; }
+    .card-body h3 { margin-bottom: 0.3rem; font-size: 0.95rem; color: #fff; }
+    .card-body p { font-size: 0.8rem; color: #777; margin-bottom: 0.6rem; line-height: 1.5; flex: 1; }
+    .tags { display: flex; gap: 0.3rem; flex-wrap: wrap; margin-bottom: 0.6rem; }
+    .tag { background: #222; border: 1px solid #333; font-size: 0.68rem; padding: 0.15rem 0.45rem; border-radius: 3px; color: #aaa; }
+    .card-body a { color: #e94560; text-decoration: none; font-size: 0.82rem; font-weight: bold; }
+    .card-body a:hover { text-decoration: underline; }
+
+    /* CONTACT */
+    #contact { background: #111; max-height: none; overflow: visible; padding: 60px 6%; }
+
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.4fr;
+      gap: 3rem;
+      align-items: start;
+    }
+
+    /* Left — stacked info boxes */
+    .contact-info-stack { display: flex; flex-direction: column; gap: 0.8rem; }
+    .contact-box {
+      background: #1a1a1a;
+      border: 1px solid #2a2a2a;
+      border-radius: 8px;
+      padding: 1rem 1.2rem;
+      text-decoration: none;
+      transition: border-color 0.3s;
+      display: block;
+    }
+    .contact-box:hover { border-color: #e94560; }
+    .contact-box .box-label {
+      font-size: 0.7rem;
+      color: #e94560;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      display: block;
+      margin-bottom: 0.3rem;
+    }
+    .contact-box .box-value {
+      font-size: 0.9rem;
+      color: #ccc;
+      display: block;
+    }
+
+    /* Right — form */
+    .contact-form-wrap h3 { color: #fff; font-size: 1.1rem; margin-bottom: 1.2rem; }
+    .form-label { font-size: 0.75rem; color: #aaa; text-transform: uppercase; letter-spacing: 0.05em; display: block; margin-bottom: 0.4rem; }
+    .form-group { margin-bottom: 0.9rem; }
+    input, textarea {
+      width: 100%; padding: 0.7rem 0.9rem;
+      border: 1px solid #2a2a2a; border-radius: 6px;
+      background: #1a1a1a; color: #ccc;
+      font-family: inherit; font-size: 0.88rem;
+      outline: none;
+    }
+    input:focus, textarea:focus { border-color: #e94560; }
+    input::placeholder, textarea::placeholder { color: #555; }
+    textarea { height: 130px; resize: vertical; }
+    button {
+      width: 100%; background: #e94560; color: #fff;
+      border: none; padding: 0.8rem; border-radius: 6px;
+      font-size: 0.92rem; cursor: pointer; margin-top: 0.5rem;
+      text-transform: uppercase; letter-spacing: 0.05em;
+    }
+    button:hover { background: #c73652; }
+
+    /* FOOTER */
+    footer { background: #0d0d0d; text-align: center; padding: 1.5rem; border-top: 1px solid #222; }
+    footer a { color: #666; text-decoration: none; margin: 0 0.8rem; font-size: 0.88rem; }
+    footer a:hover { color: #e94560; }
+    footer p { font-size: 0.78rem; color: #444; margin-top: 0.6rem; }
+
+    /* RESPONSIVE */
+    @media (max-width: 1024px) {
+      .projects-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 900px) {
+      section { max-height: none; overflow: visible; }
+      .skills-grid { grid-template-columns: repeat(2, 1fr); }
+      .about-grid { grid-template-columns: 1fr; text-align: center; }
+      #home h1 { font-size: 2.2rem; }
+      .contact-grid { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 600px) {
+      nav { flex-direction: column; gap: 0.6rem; padding: 0.8rem 1rem; }
+      nav ul { gap: 0.8rem; flex-wrap: wrap; justify-content: center; }
+      section { padding: 50px 5%; }
+      #home h1 { font-size: 1.8rem; }
+      .projects-grid { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 380px) {
+      #home h1 { font-size: 1.5rem; }
+      .skills-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav>
+    <div class="logo">DK</div>
+    <ul>
+      <li><a href="#home">Home</a></li>
+      <li><a href="#about">About</a></li>
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#projects">Projects</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </nav>
+
+  <!-- HERO -->
+  <section id="home">
+    <div class="hero-tag">AI & Data Science Student</div>
+    <h1>Hi, I'm <span>Kowsik<br/>Sainath Reddy</span></h1>
+    <p class="subtitle">
+      B.Tech in AI & Data Science @ Amrita Vishwa Vidyapeetham, Amritapuri<br/>
+      Specializing in Machine Learning, Deep Learning & Large Language Models.
+    </p>
+    <div class="hero-btns">
+      <a href="#projects" class="btn btn-primary">View My Work</a>
+      <a href="https://github.com/kowshik102007" target="_blank" class="btn btn-outline">GitHub ↗</a>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section id="about">
+    <h2>About Me</h2>
+    <div class="line"></div>
+    <div class="about-grid">
+      <div class="about-img-wrap">
+        <img src="profile.jpeg" alt="Kowsik Sainath Reddy" />
+        <h3>Kowsik Sainath Reddy</h3>
+        <p>AI & Data Science Student</p>
+        <div class="badges">
+          <span class="badge">ACM Member</span>
+        </div>
+      </div>
+      <div class="about-info">
+        <p>I'm a B.Tech student in Artificial Intelligence and Data Science at Amrita Vishwa Vidyapeetham, Amritapuri Campus (2024–2028).</p>
+        <p>Hands-on experience in Machine Learning, Deep Learning, LangChain, and LLMs — passionate about building AI systems that automate and solve real-world problems.</p>
+        <p>Outside of coding, I enjoy playing cricket and football, listening to music, and exploring new tech.</p>
+        <p>📍 Nandyal, Andhra Pradesh &nbsp;|&nbsp; 📞 8179524495</p>
+        <a href="https://github.com/kowshik102007" target="_blank">View GitHub ↗</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- SKILLS -->
+  <section id="skills">
+    <h2>Skills</h2>
+    <div class="line"></div>
+    <div class="skills-grid">
+      <div class="skill-card">
+        <div class="icon">🐍</div>
+        <h3>Languages</h3>
+        <p>Python, Java, SQL, HTML, CSS</p>
+      </div>
+      <div class="skill-card">
+        <div class="icon">🤖</div>
+        <h3>ML & DL</h3>
+        <p>Supervised & Unsupervised Learning, Transfer Learning, CNNs</p>
+      </div>
+      <div class="skill-card">
+        <div class="icon">🧠</div>
+        <h3>LLMs & AI</h3>
+        <p>LangChain, LangGraph, Llama, Embeddings, Text Generation</p>
+      </div>
+      <div class="skill-card">
+        <div class="icon">📦</div>
+        <h3>Frameworks</h3>
+        <p>Keras, PyTorch, Scikit-Learn, NumPy, Pandas, Streamlit</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROJECTS -->
+  <section id="projects">
+    <h2>Projects</h2>
+    <div class="line"></div>
+    <div class="projects-grid">
+
+      <div class="card">
+        <img src="https://images.unsplash.com/photo-1666875753105-c63a6f3bdc86?w=600&q=80" alt="AI Visualization Agent" />
+        <div class="card-body">
+          <p class="card-date">Feb 2026 – Present</p>
+          <h3>AI-Powered Visualization Agent</h3>
+          <p>Generates data visualizations from natural language queries using a multi-stage LangGraph pipeline.</p>
+          <div class="tags">
+            <span class="tag">LangGraph</span><span class="tag">Plotly</span><span class="tag">Python</span>
+          </div>
+          <a href="https://github.com/kowshik102007/AI-Visualization-Agent" target="_blank">Repository ↗</a>
+        </div>
+      </div>
+
+      <div class="card">
+        <img src="https://images.unsplash.com/photo-1617347454431-f49d7ff5c3b1?w=600&q=80" alt="Semantic Segmentation" />
+        <div class="card-body">
+          <p class="card-date">Nov 2025 – Dec 2025</p>
+          <h3>Semantic Segmentation (U-Net)</h3>
+          <p>Pixel-level urban scene understanding on Cityscapes using U-Net + MobileNetV2 with transfer learning.</p>
+          <div class="tags">
+            <span class="tag">PyTorch</span><span class="tag">U-Net</span><span class="tag">MobileNetV2</span>
+          </div>
+          <a href="https://github.com/kowshik102007/Semantic-Segmentation-on-Cityscapes-using-U-Net-MobileNetV2" target="_blank">Repository ↗</a>
+        </div>
+      </div>
+
+      <div class="card">
+        <img src="https://images.unsplash.com/photo-1596526131083-e8c633c948d2?w=600&q=80" alt="Email Classification" />
+        <div class="card-body">
+          <p class="card-date">Aug 2025 – Sep 2025</p>
+          <h3>Email Classification with Llama</h3>
+          <p>Auto-categorizes emails using a local Llama LLM with prompt engineering — fully on-device for privacy.</p>
+          <div class="tags">
+            <span class="tag">Llama</span><span class="tag">LangChain</span><span class="tag">Python</span>
+          </div>
+          <a href="https://github.com/kowshik102007/Email-Classification-Assistant-using-Llama" target="_blank">Repository ↗</a>
+        </div>
+      </div>
+
+      <div class="card">
+        <img src="https://images.unsplash.com/photo-1601233749202-95d04d5b3c00?w=600&q=80" alt="Facial Expression Recognition" />
+        <div class="card-body">
+          <p class="card-date">Mar 2025</p>
+          <h3>Facial Expression Recognition</h3>
+          <p>CNN model to recognize human emotions from facial images with real-time webcam prediction.</p>
+          <div class="tags">
+            <span class="tag">CNN</span><span class="tag">Keras</span><span class="tag">FER-2013</span>
+          </div>
+          <a href="https://github.com/kowshik102007/Facial-Expression-Recognition-using-CNN" target="_blank">Repository ↗</a>
+        </div>
+      </div>
+
+      <div class="card">
+        <img src="https://images.unsplash.com/photo-1560518883-ce09059eeffa?w=600&q=80" alt="House Price" />
+        <div class="card-body">
+          <p class="card-date">Dec 2024</p>
+          <h3>House Price Prediction</h3>
+          <p>Random Forest model for Indian metro city housing prices with K-Means clustering and Streamlit app.</p>
+          <div class="tags">
+            <span class="tag">Scikit-Learn</span><span class="tag">Streamlit</span><span class="tag">K-Means</span>
+          </div>
+          <a href="https://github.com/kowshik102007/House-Price-Prediction-in-Metropolitan-Cities-using-ML-Streamlit" target="_blank">Repository ↗</a>
+        </div>
+      </div>
+
+      <div class="card">
+        <img src="https://www.m-fins.in/media/illustration/railway%20upper2.png" alt="Railway System" />
+        <div class="card-body">
+          <p class="card-date">Aug 2024 – Oct 2024</p>
+          <h3>Railway Management System</h3>
+          <p>Desktop app for train booking and management using Java OOP, Swing, and MySQL via JDBC.</p>
+          <div class="tags">
+            <span class="tag">Java</span><span class="tag">Swing</span><span class="tag">MySQL</span>
+          </div>
+          <a href="https://github.com/kowshik102007/Railway-Reservation-System-" target="_blank">Repository ↗</a>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact">
+    <h2>Contact</h2>
+    <div class="line"></div>
+    <div class="contact-grid">
+
+      <!-- Left: stacked boxes like the image -->
+      <div class="contact-info-stack">
+        <p>I'm open to internships, research collaborations, and exciting AI/ML projects. Feel free to reach out!</p>
+        <a href="mailto:reddykowshik213@gmail.com" class="contact-box">
+          <span class="box-label">Email</span>
+          <span class="box-value">reddykowshik213@gmail.com</span>
+        </a>
+        <a href="https://github.com/kowshik102007" target="_blank" class="contact-box">
+          <span class="box-label">GitHub</span>
+          <span class="box-value">github.com/kowshik102007</span>
+        </a>
+        <a href="tel:8179524495" class="contact-box">
+          <span class="box-label">Phone</span>
+          <span class="box-value">+91 8179524495</span>
+        </a>
+      </div>
+
+      <!-- Right: form -->
+      <div class="contact-form-wrap">
+        <h3>Send a Message</h3>
+       <form action="https://api.web3forms.com/submit" method="POST">
+         <input type="hidden" name="access_key" value="fb9b5e8a-958a-4b0c-bbb4-1aae2f1ae3ba" />
+         <div class="form-group">
+           <label class="form-label">Name</label>
+            <input type="text" name="name" placeholder="Your name" required />
+         </div>
+         <div class="form-group">
+          <label class="form-label">Email</label>
+            <input type="email" name="email" placeholder="Your email" required />
+         </div>
+         <div class="form-group">
+          <label class="form-label">Message</label>
+          <textarea name="message" placeholder="Hi Kowsik..." required></textarea>
+        </div>
+        <button type="submit">Send</button>
+</form>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div>
+      <a href="https://github.com/kowshik102007"      target="_blank">GitHub</a>
+      <a href="https://linkedin.com/in/kowshik sainath" target="_blank">LinkedIn</a>
+      <a href="https://instagram.com/sai_kowshik.d"  target="_blank">Instagram</a>
+    </div>
+    <p>© 2025 Donapati Kowsik Sainath Reddy. All rights reserved.</p>
+  </footer>
+
+</body>
+</html>
